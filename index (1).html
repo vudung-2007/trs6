@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benefits and Challenges of Balancing Part-Time Jobs and Academic Studies | FPT University</title>
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --dk: #0F1B33;
+      --gold: #D4A843;
+      --off: #FAFAF7;
+      --tx: #2C2C2C;
+      --mu: #6B7280;
+      --teal: #0E7C86;
+      --red: #B03A2E;
+      --grn: #1D7A4E;
+      --white: #FFFFFF;
+      --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--off);
+      color: var(--tx);
+      line-height: 1.6;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--dk);
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--gold); }
+    nav a {
+      color: #E8E4DD;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--dk) 0%, var(--navy) 100%);
+      color: white;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .hero .subtitle {
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .hero .meta {
+      color: #E8E4DD;
+      font-size: 1rem;
+    }
+
+    /* ===== SECTION ===== */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    section h2 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-bottom: 0.6rem;
+    }
+    section h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+    .section-label {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ===== CARDS ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p { color: var(--mu); font-size: 0.95rem; }
+
+    /* ===== STAT BIG ===== */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .stat-box {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+    .stat-box .number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-box .label {
+      margin-top: 0.6rem;
+      color: var(--mu);
+      font-size: 0.95rem;
+    }
+    .stat-box.highlight {
+      background: var(--navy);
+      color: white;
+    }
+    .stat-box.highlight .number { color: var(--gold); }
+    .stat-box.highlight .label { color: #E8E4DD; }
+
+    /* ===== BAR LIST ===== */
+    .bar-list { margin-top: 1.5rem; }
+    .bar-item {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--card-shadow);
+    }
+    .bar-item .bar-color {
+      width: 6px;
+      height: 40px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .bar-item .bar-label { flex: 1; font-weight: 500; }
+    .bar-item .bar-pct {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 60px;
+      text-align: right;
+    }
+    .bar-item .bar-n {
+      color: var(--mu);
+      font-size: 0.85rem;
+      min-width: 80px;
+      text-align: right;
+    }
+
+    /* ===== CHALLENGE GRID ===== */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .challenge-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: var(--card-shadow);
+    }
+    .challenge-card .pct {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .challenge-card h3 {
+      color: var(--navy);
+      margin: 0.4rem 0 0.3rem;
+      font-size: 1.05rem;
+    }
+    .challenge-card p { color: var(--mu); font-size: 0.9rem; }
+
+    /* ===== TWO COL ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .rec-box {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    .rec-box .header {
+      padding: 1rem 1.5rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .rec-box .header.navy { background: var(--navy); }
+    .rec-box .header.teal { background: var(--teal); }
+    .rec-box ul {
+      list-style: none;
+      padding: 1.5rem;
+    }
+    .rec-box li {
+      padding: 0.5rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .rec-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* ===== TEAM ===== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .member {
+      text-align: center;
+    }
+    .member .photo {
+      width: 140px;
+      height: 160px;
+      background: #E8E4DD;
+      border-radius: 12px;
+      margin: 0 auto 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mu);
+      font-size: 0.9rem;
+    }
+    .member .name {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dk);
+      color: #E8E4DD;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+    footer .title { color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+    footer p { font-size: 0.9rem; opacity: 0.85; }
+
+    /* ===== UTILS ===== */
+    .note {
+      background: #F5F0E6;
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.2rem;
+      margin-top: 1.5rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: var(--tx);
+    }
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">FPT Student Research</div>
+    <div>
+      <a href="#question">Question</a>
+      <a href="#method">Method</a>
+      <a href="#findings">Findings</a>
+      <a href="#recommendations">Tips</a>
+      <a href="#team">Team</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Benefits and Challenges of Balancing<br>Part-Time Jobs and Academic Studies</h1>
+    <p class="subtitle">Among FPT University Students</p>
+    <p class="meta">Student Research Project &nbsp;•&nbsp; November 2026</p>
+  </header>
+
+  <!-- RESEARCH QUESTION -->
+  <section id="question">
+    <div class="section-label">Research Question</div>
+    <h2>What do we want to know?</h2>
+    <p style="font-size: 1.25rem; color: var(--navy); font-weight: 600; margin: 1.5rem 0 1rem;">
+      What benefits and challenges do FPT University students experience when balancing part-time jobs and academic studies?
+    </p>
+    <p style="margin-bottom: 0.8rem;"><strong>Why this topic?</strong></p>
+    <ul style="padding-left: 1.4rem; color: var(--tx);">
+      <li>Many students work part-time to support themselves.</li>
+      <li>Working can help students learn new skills and earn money.</li>
+      <li>But it can also make studying harder and cause stress.</li>
+      <li>We want to understand both sides of this experience.</li>
+    </ul>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method" style="background: white; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+      <div class="section-label">How We Collected Data</div>
+      <h2>Research Method</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Survey</h3>
+          <p>Online Google Form</p>
+        </div>
+        <div class="card">
+          <h3>Time</h3>
+          <p>20 – 29 November 2026</p>
+        </div>
+        <div class="card">
+          <h3>Sample</h3>
+          <p>51 FPT University students</p>
+        </div>
+        <div class="card">
+          <h3>Focus</h3>
+          <p>Only FPT University students</p>
+        </div>
+      </div>
+      <div class="note">
+        This is a student project. The survey focuses more on challenges. Benefits will be explored more in future interviews.
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO ANSWERED -->
+  <section>
+    <div class="section-label">Sample</div>
+    <h2>Who answered the survey?</h2>
+    <div class="stat-grid">
+      <div class="stat-box highlight">
+        <div class="number">35</div>
+        <div class="label">students currently<br>working part-time</div>
+      </div>
+      <div class="stat-box">
+        <div class="number">16</div>
+        <div class="label">students not<br>working part-time</div>
+      </div>
+      <div class="stat-box">
+        <div class="number">69%</div>
+        <div class="label">of students in the survey<br>have a part-time job</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section id="findings">
+    <div class="section-label">Key Findings</div>
+    <h2>Work hours per week</h2>
+    <div class="bar-list">
+      <div class="bar-item">
+        <div class="bar-color" style="background:#0E7C86;"></div>
+        <div class="bar-label">Less than 10 hours</div>
+        <div class="bar-pct">45%</div>
+        <div class="bar-n">23 students</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-color" style="background:#D4A843;"></div>
+        <div class="bar-label">10 – 20 hours</div>
+        <div class="bar-pct">24%</div>
+        <div class="bar-n">12 students</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-color" style="background:#E07A3D;"></div>
+        <div class="bar-label">21 – 30 hours</div>
+        <div class="bar-pct">14%</div>
+        <div class="bar-n">7 students</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-color" style="background:#B03A2E;"></div>
+        <div class="bar-label">More than 30 hours</div>
+        <div class="bar-pct">18%</div>
+        <div class="bar-n">9 students</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section style="background: white; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+      <div class="section-label">Biggest Challenges</div>
+      <h2>What is the hardest part?</h2>
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <div class="pct">29%</div>
+          <h3>Poor time management</h3>
+          <p>Hard to plan study and work well</p>
+        </div>
+        <div class="challenge-card">
+          <div class="pct">27%</div>
+          <h3>Physical & mental fatigue</h3>
+          <p>Feeling tired in body and mind</p>
+        </div>
+        <div class="challenge-card">
+          <div class="pct">22%</div>
+          <h3>Lack of study time</h3>
+          <p>Not enough hours to study</p>
+        </div>
+        <div class="challenge-card">
+          <div class="pct">22%</div>
+          <h3>No big challenges</h3>
+          <p>Some students manage well</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EFFECTS -->
+  <section>
+    <div class="section-label">Effects on Learning</div>
+    <h2>How does part-time work affect study?</h2>
+    <div class="cards" style="margin-top: 2rem;">
+      <div class="card">
+        <h3>Study Time</h3>
+        <p>Greatly reduces: <strong>37%</strong><br>
+           Slightly reduces: <strong>41%</strong><br>
+           No effect: <strong>22%</strong></p>
+      </div>
+      <div class="card">
+        <h3>Class & Deadlines</h3>
+        <p>Very often affected: <strong>35%</strong><br>
+           Often / Sometimes: <strong>43%</strong><br>
+           Never: <strong>22%</strong></p>
+      </div>
+      <div class="card">
+        <h3>Academic Results</h3>
+        <p>Significantly decreased: <strong>39%</strong><br>
+           Slightly decreased: <strong>33%</strong><br>
+           No change: <strong>27%</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRESS -->
+  <section style="background: white; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+      <div class="section-label">Stress & Tiredness</div>
+      <h2>How often do students feel tired or stressed?</h2>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="number" style="color:#B03A2E;">33%</div>
+          <div class="label">Very often</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" style="color:#E07A3D;">29%</div>
+          <div class="label">Often</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" style="color:#D4A843;">18%</div>
+          <div class="label">Sometimes</div>
+        </div>
+        <div class="stat-box">
+          <div class="number" style="color:#1D7A4E;">20%</div>
+          <div class="label">Never</div>
+        </div>
+      </div>
+      <p class="mt-2 text-center" style="color: var(--mu);">More than 60% of students feel tired or stressed often or very often.</p>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section>
+    <div class="section-label">Benefits</div>
+    <h2>What good things can students get?</h2>
+    <p style="margin: 1rem 0 1.5rem; color: var(--mu);">
+      Our survey focused more on challenges. From student answers and common experience, the main benefits are:
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>01 · Earn money</h3>
+        <p>Help pay for school and daily needs</p>
+      </div>
+      <div class="card">
+        <h3>02 · Learn new skills</h3>
+        <p>Communication, teamwork, time management</p>
+      </div>
+      <div class="card">
+        <h3>03 · Gain experience</h3>
+        <p>Real work experience for future jobs</p>
+      </div>
+      <div class="card">
+        <h3>04 · Become independent</h3>
+        <p>Learn to manage money and time alone</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section style="background: white; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+      <div class="section-label">Summary</div>
+      <h2>Key findings from 51 students</h2>
+      <ol style="margin-top: 1.5rem; padding-left: 1.5rem; line-height: 2;">
+        <li>About 7 in 10 students work part-time while studying.</li>
+        <li>Many work less than 10 hours, but some work more than 30 hours.</li>
+        <li>Main problems: poor time management, fatigue, and less study time.</li>
+        <li>More than half feel their study results got worse.</li>
+        <li>Over 60% feel tired or stressed often.</li>
+        <li>Part-time work can also bring money, skills, and experience.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations">
+    <div class="section-label">Recommendations</div>
+    <h2>What can help students?</h2>
+    <div class="two-col">
+      <div class="rec-box">
+        <div class="header navy">For Students</div>
+        <ul>
+          <li>Plan a fixed weekly schedule</li>
+          <li>Limit work hours near exams</li>
+          <li>Sleep enough and rest well</li>
+          <li>Tell your boss about class times</li>
+        </ul>
+      </div>
+      <div class="rec-box">
+        <div class="header teal">For University</div>
+        <ul>
+          <li>Share tips on time management</li>
+          <li>Offer flexible class options</li>
+          <li>Support career and soft skills</li>
+          <li>Listen to student needs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" style="background: white; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+      <div class="section-label">Our Team</div>
+      <h2>Research Group Members</h2>
+      <div class="team-grid">
+        <div class="member">
+          <div class="photo">Photo</div>
+          <div class="name">Lê Thanh Cường</div>
+        </div>
+        <div class="member">
+          <div class="photo">Photo</div>
+          <div class="name">Nguyễn Tiến Hải</div>
+        </div>
+        <div class="member">
+          <div class="photo">Photo</div>
+          <div class="name">Dương Gia Hưng</div>
+        </div>
+        <div class="member">
+          <div class="photo">Photo</div>
+          <div class="name">Nguyễn Vũ Dũng</div>
+        </div>
+        <div class="member">
+          <div class="photo">Photo</div>
+          <div class="name">Từ Mạnh Tùng</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="title">Benefits and Challenges of Balancing Part-Time Jobs and Academic Studies</div>
+    <p>Among FPT University Students</p>
+    <p style="margin-top: 0.8rem;">Student Research Project • FPT University • November 2026</p>
+  </footer>
+
+</body>
+</html>
